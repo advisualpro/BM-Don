@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эксперт vs Собственник</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            padding: 48px 24px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        /* --- HEADER --- */
+        .page-header {
+            margin-bottom: 56px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 0.875rem;
+            color: #888;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e5e5e5;
+            margin: 40px 0;
+        }
+
+        /* --- COMPARISON --- */
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 0;
+            font-size: 0.875rem;
+        }
+
+        .comp-table thead th {
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 2px solid #1a1a1a;
+        }
+
+        .comp-table thead th:first-child {
+            width: 28%;
+            color: #888;
+        }
+
+        .comp-table thead th.col-red { color: #c0392b; }
+        .comp-table thead th.col-green { color: #1a7a4c; }
+
+        .comp-table tbody td {
+            padding: 14px 16px;
+            vertical-align: top;
+            border-bottom: 1px solid #f0f0f0;
+            line-height: 1.5;
+        }
+
+        .comp-table tbody td:first-child {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        .comp-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .red { color: #c0392b; font-weight: 600; }
+        .green { color: #1a7a4c; font-weight: 600; }
+
+        /* --- SECTION --- */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+
+        /* --- STAT GRID --- */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: #e5e5e5;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .stat {
+            background: #fff;
+            padding: 20px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .stat-value.is-red { color: #c0392b; }
+        .stat-value.is-green { color: #1a7a4c; }
+        .stat-value.is-neutral { color: #1a1a1a; }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: #777;
+            line-height: 1.4;
+        }
+
+        /* --- INSIGHTS --- */
+        .insight {
+            margin-bottom: 28px;
+        }
+
+        .insight-heading {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .insight-body {
+            font-size: 0.875rem;
+            color: #444;
+            line-height: 1.65;
+        }
+
+        .mono {
+            font-weight: 600;
+            background: #f5f5f5;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 0.82rem;
+            white-space: nowrap;
+        }
+
+        /* --- CTA --- */
+        .cta-block {
+            border: 2px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .cta-block p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .cta-block p + p {
+            margin-top: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.7rem;
+            color: #bbb;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 640px) {
+            .page-header h1 { font-size: 1.5rem; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            .comp-table thead th,
+            .comp-table tbody td { padding: 10px 8px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="page-header">
+        <h1>Эксперт-риэлтор vs собственник агентства</h1>
+        <p>Агентство Донских - разбор на реальных цифрах, март 2026</p>
+    </div>
+
+    <table class="comp-table">
+        <thead>
+            <tr>
+                <th></th>
+                <th class="col-red">Эксперт</th>
+                <th class="col-green">Собственник</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Что продаёшь</td>
+                <td>Своё время. <span class="red">Каждая сделка = лично ты</span></td>
+                <td>Систему, которая даёт результат. <span class="green">Сделки идут без тебя</span></td>
+            </tr>
+            <tr>
+                <td>Потолок</td>
+                <td><span class="red">~760 к/мес.</span> Максимум 6 сделок. Дальше - выгорание</td>
+                <td><span class="green">1.3-2+ млн/мес.</span> Зависит от стажёров и каналов, не от часов</td>
+            </tr>
+            <tr>
+                <td>Заболела, уехала</td>
+                <td><span class="red">Доход = 0.</span> Клиенты ждут или уходят</td>
+                <td><span class="green">Бизнес работает.</span> Регламент, CRM, KPI</td>
+            </tr>
+            <tr>
+                <td>Рабочий день</td>
+                <td><span class="red">До 22:00.</span> Всё сама</td>
+                <td><span class="green">6-8 ч.</span> Утро - управление. День - VIP. Вечер свободен</td>
+            </tr>
+            <tr>
+                <td>Стажёры</td>
+                <td>«Помощники». <span class="red">Контроль каждого шага</span></td>
+                <td><span class="green">Бизнес-единицы с ROI.</span> Контроль через CRM и KPI</td>
+            </tr>
+            <tr>
+                <td>База</td>
+                <td><span class="red">300+ контактов в телефоне.</span> Потеряла - потеряла всё</td>
+                <td><span class="green">CRM с правами.</span> Передать, защитить, масштабировать</td>
+            </tr>
+            <tr>
+                <td>Бренд</td>
+                <td>Клиенты идут <span class="red">«к Ксюше».</span> Без неё - ничего</td>
+                <td>Клиенты идут в <span class="green">«Агентство Донских».</span> Ксюша - гарант качества</td>
+            </tr>
+            <tr>
+                <td>Решения</td>
+                <td><span class="red">«Мне так удобнее»</span></td>
+                <td>Из цифр: <span class="green">стоимость часа, ROI, конверсия, средний чек</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Цифры</div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-value is-neutral">4 200 ₽/ч</div>
+            <div class="stat-label">Стоимость часа Ксюши. Авито-объявления за 4 200 ₽/ч - работа за 300 ₽</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value is-red">480 200 ₽</div>
+            <div class="stat-label">Стоимость всех процессов в месяц. 114 часов руками. Половина - делегируется</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value is-green">219%</div>
+            <div class="stat-label">ROI Кристины за 2 недели. 1 сделка, 150к дохода, 103к прибыли</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value is-red">-67 593 ₽</div>
+            <div class="stat-label">Убыток от Юли. 0 сделок. Не «подождём» - данные для решения</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value is-neutral">760 к</div>
+            <div class="stat-label">Потолок дохода соло. 6 сделок × 126к. Дальше - только выгорание</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value is-green">1.3 млн</div>
+            <div class="stat-label">Доход с 3 стажёрами при 7ч/день. Рост ×1.7 без доп. часов</div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Что менять в голове</div>
+
+    <div class="insight">
+        <div class="insight-heading">«Я сама быстрее сделаю»</div>
+        <div class="insight-body">
+            Быстрее - да. Но твоё «быстрее» стоит <span class="mono">4 200 ₽/ч</span>, стажёрово «медленнее» - <span class="mono">300 ₽/ч</span>. Ответы в мессенджерах: 10ч/мес = <span class="mono">42 000 ₽</span> за работу стоимостью <span class="mono">3 000 ₽</span>. Убыток <span class="mono">39 000 ₽/мес</span> на одном процессе.
+        </div>
+    </div>
+
+    <div class="insight">
+        <div class="insight-heading">«Не хочу давать доступ к базе»</div>
+        <div class="insight-body">
+            Не давать доступ = не масштабироваться. CRM с правами: стажёр видит только своих, не может выгрузить, все действия логируются. 300+ контактов в телефоне - не актив. Записная книжка, которая умрёт вместе с телефоном.
+        </div>
+    </div>
+
+    <div class="insight">
+        <div class="insight-heading">Найм - инвестиция, не «взять помощника»</div>
+        <div class="insight-body">
+            Каждый стажёр - проект. Вложила <span class="mono">57 000 ₽/мес</span>. Кристина: ROI <span class="mono">+219%</span> за 2 недели. Юля: ROI <span class="mono">-100%</span>. Отрицательный ROI через 2 месяца = увольнение, не надежда.
+        </div>
+    </div>
+
+    <div class="insight">
+        <div class="insight-heading">Работа до 22:00 - не трудолюбие</div>
+        <div class="insight-body">
+            Отсутствие системы. Из 114ч/мес минимум 40-50 можно делегировать. Это <span class="mono">168 000 ₽/мес</span> дорогого времени на дешёвую работу. Цель - не успевать всё, а не делать то, что может другой.
+        </div>
+    </div>
+
+    <div class="insight">
+        <div class="insight-heading">Личный бренд - сила и ловушка</div>
+        <div class="insight-body">
+            Пока клиенты идут «на Ксюшу» - бизнес без Ксюши не существует. Задача: «Ксюша-риэлтор» перевести в «Агентство Донских, где Ксюша - основатель». Клиент работает с агентством. Ксюша - для VIP и контроля качества.
+        </div>
+    </div>
+
+    <div class="insight">
+        <div class="insight-heading">Контроль - не «проверять каждый звонок»</div>
+        <div class="insight-body">
+            Собственник строит систему, где проблемы видны в CRM по метрикам: конверсия звонок→показ, показ→сделка, количество за неделю. Красные цифры - разбираешь. Зелёные - не трогаешь.
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="cta-block">
+        <p><span class="red">760 000 ₽</span>, до 22:00, всё сама?</p>
+        <p>Или <span class="green">1 300 000+ ₽</span>, 7 часов в день, управляя системой?</p>
+        <p style="color:#888; font-size:0.82rem; margin-top:16px;">Цифры одни и те же. Разница - в том, как ты думаешь.</p>
+    </div>
+
+    <div class="footer">Агентство Донских - бизнес-архитектура, 2026</div>
+
+</div>
+</body>
+</html>
